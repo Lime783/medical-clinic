@@ -1,16 +1,16 @@
 info:
-  name: Changen't password
+  name: Changen't account email
   type: http
-  seq: 2
+  seq: 5
 
 http:
   method: PATCH
-  url: "{{baseUrl}}/patients/anna.nowak@example.com/new-password"
+  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-email"
   body:
     type: json
     data: |-
       {
-        "new-password": "XD"
+        "new-email": "XDDDDDD"
       }
   auth: inherit
 

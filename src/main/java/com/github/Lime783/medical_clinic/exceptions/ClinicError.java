@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 @Getter
 @RequiredArgsConstructor
 public enum ClinicError {
+    ACCOUNT_NOT_FOUND(HttpStatus.NOT_FOUND),
     PATIENT_NOT_FOUND(HttpStatus.NOT_FOUND),
     PATIENT_ALREADY_EXISTS(HttpStatus.CONFLICT),
 

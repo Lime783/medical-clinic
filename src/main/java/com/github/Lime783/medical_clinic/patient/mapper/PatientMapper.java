@@ -1,4 +1,4 @@
-package com.github.Lime783.medical_clinic.mapper;
+package com.github.Lime783.medical_clinic.patient.mapper;
 
 import com.github.Lime783.medical_clinic.patient.Patient;
 import com.github.Lime783.medical_clinic.patient.command.CommandAddPatient;

@@ -64,3 +64,8 @@ source = "book.title")
 ```
 
 W qualifiedByName z pytania 5 wstawić nazwę metody z adnotacji @Named, która policzy brakującą wartość dla danego pola
+
+# VLAD 1:1
+Wg Vlada lepiej jest zawsze stosować mapsId zamiast wymyślać osobne id dla klucza głównego właściciela relacji by
+indeksacja kolumn przebiegała dwukrotnie szybciej + klasycznym podejściem nie da się zrobić prawdziwego FetchType.LAZY
+bez użycia @LazyToOne(LazyToOneOption.NO_PROXY)

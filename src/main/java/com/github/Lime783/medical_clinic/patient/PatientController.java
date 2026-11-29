@@ -1,7 +1,7 @@
 package com.github.Lime783.medical_clinic.patient;
 
 import com.github.Lime783.medical_clinic.patient.command.CommandAddPatient;
-import com.github.Lime783.medical_clinic.patient.command.CommandChangePassword;
+//import com.github.Lime783.medical_clinic.patient.command.CommandChangePassword;
 import com.github.Lime783.medical_clinic.patient.command.CommandUpdatePatient;
 import com.github.Lime783.medical_clinic.patient.dto.PatientDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,15 +34,15 @@ public class PatientController {
         return patientService.findAll();
     }
 
-    @Operation(summary = "Get patient by email")
+    @Operation(summary = "Get patient by phone number")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Patient found"),
-            @ApiResponse(responseCode = "404", description = "No patient with this email",
+            @ApiResponse(responseCode = "404", description = "No patient with this phone number",
                     content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
-    @GetMapping(params = "email")
-    public PatientDto findByEmail(@RequestParam String email) {
-        return patientService.findByEmail(email);
+    @GetMapping(params = "phone-number")
+    public PatientDto findByPhoneNumber(@RequestParam("phone-number") String phoneNumber) {
+        return patientService.findByPhoneNumber(phoneNumber);
     }
 
     @Operation(summary = "Add a patient")
@@ -59,16 +59,16 @@ public class PatientController {
         return ResponseEntity.created(URI.create("/patients/" + saved.id())).body(saved);
     }
 
-    @Operation(summary = "Remove a patient by email")
+    @Operation(summary = "Remove a patient by phone number")
     @ApiResponses({
             @ApiResponse(responseCode = "204", description = "Patient removed or never existed"),
-            @ApiResponse(responseCode = "400", description = "Not an email",
+            @ApiResponse(responseCode = "400", description = "Invalid fields or body is not JSON",
                     content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
-    @DeleteMapping("/{email}")
+    @DeleteMapping("/{phone-number}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletePatient(@PathVariable @Email String email) {
-        patientService.deleteByEmail(email);
+    public void deletePatient(@PathVariable("phone-number") String phoneNumber) {
+        patientService.deleteByPhoneNumber(phoneNumber);
     }
 
     @Operation(summary = "Change patient info without changing id")
@@ -79,23 +79,23 @@ public class PatientController {
             @ApiResponse(responseCode = "404", description = "No patient with this email",
                     content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     })
-    @PutMapping("/{email}")
-    public PatientDto updatePatient(@PathVariable String email,
+    @PutMapping("/{phone-number}")
+    public PatientDto updatePatient(@PathVariable("phone-number") String phoneNumber,
                              @Valid @RequestBody CommandUpdatePatient command) {
-        return patientService.update(email, command);
+        return patientService.update(phoneNumber, command);
     }
 
-    @Operation(summary = "Change patient's password")
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Password changed"),
-            @ApiResponse(responseCode = "400", description = "Invalid fields or body is not JSON",
-                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-            @ApiResponse(responseCode = "404", description = "No patient with this email",
-                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-            })
-    @PatchMapping("/{email}/new-password")
-    public PatientDto changePassword(@PathVariable String email,
-                                     @Valid @RequestBody CommandChangePassword command) {
-        return patientService.changePassword(email, command);
-    }
+//    @Operation(summary = "Change patient's password")
+//    @ApiResponses({
+//            @ApiResponse(responseCode = "200", description = "Password changed"),
+//            @ApiResponse(responseCode = "400", description = "Invalid fields or body is not JSON",
+//                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
+//            @ApiResponse(responseCode = "404", description = "No patient with this email",
+//                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
+//            })
+//    @PatchMapping("/{email}/new-password")
+//    public PatientDto changePassword(@PathVariable String email,
+//                                     @Valid @RequestBody CommandChangePassword command) {
+//        return patientService.changePassword(email, command);
+//    }
 }

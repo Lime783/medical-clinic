@@ -7,7 +7,7 @@ import java.util.UUID;
 
 public interface PatientRepository extends JpaRepository<Patient, UUID> {
 
-    void deleteByEmail(String email);
+    void deleteByPhoneNumber(String email);
 
-    Optional<Patient> findByEmail(String email);
+    Optional<Patient> findByPhoneNumber(String phoneNumber);
 }

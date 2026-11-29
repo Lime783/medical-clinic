@@ -1,14 +1,14 @@
 info:
-  name: Delete patient by email
+  name: Get patient by phone number
   type: http
-  seq: 7
+  seq: 3
 
 http:
-  method: DELETE
-  url: "{{baseUrl}}/patients/anna.nowak@example.com"
+  method: GET
+  url: "{{baseUrl}}/patients?phone-number=100200301"
   params:
-    - name: ""
-      value: anna.nowak@example.com
+    - name: phone-number
+      value: "100200301"
       type: query
   auth: inherit
 
@@ -16,7 +16,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "204"
+      value: "200"
 
 settings:
   encodeUrl: true

@@ -1,5 +1,6 @@
 package com.github.Lime783.medical_clinic.patient;
 
+import com.github.Lime783.medical_clinic.account.Account;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
 import jakarta.persistence.*;
@@ -9,7 +10,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 @Getter
-@ToString(exclude = {"password", "idCardNo"})
+@ToString(exclude = {"idCardNo"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
 @Table(name = "patients")
@@ -19,11 +20,11 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true)
-    private String email;
-
-    @Column(nullable = false)
-    private String password;
+//    @Column(nullable = false, unique = true)
+//    private String email;
+//
+//    @Column(nullable = false)
+//    private String password;
 
     @Column(nullable = false, unique = true)
     private String idCardNo;
@@ -41,10 +42,10 @@ public class Patient {
     private LocalDate birthday;
 
     @Builder
-    public Patient(String email, String password, String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
-        validateData(email, password, idCardNo, firstName, lastName, phoneNumber, birthday);
-        this.email = email;
-        this.password = password;
+    public Patient(String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
+        validateData(idCardNo, firstName, lastName, phoneNumber, birthday);
+//        this.email = email;
+//        this.password = password;
         this.idCardNo = idCardNo;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -52,9 +53,9 @@ public class Patient {
         this.birthday = birthday;
     }
 
-    private void validateData(String email, String password, String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
-        validateEmail(email);
-        validatePassword(password);
+    private void validateData(String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
+//        validateEmail(email);
+//        validatePassword(password);
         validateIdCardNo(idCardNo);
         validateFirstName(firstName);
         validateLastName(lastName);
@@ -104,15 +105,15 @@ public class Patient {
         }
     }
 
-    public void changeEmail(String newEmail) {
-        validateEmail(newEmail);
-        this.email = newEmail;
-    }
+//    public void changeEmail(String newEmail) {
+//        validateEmail(newEmail);
+//        this.email = newEmail;
+//    }
 
-    public void changePassword(String newPassword) {
-        validatePassword(newPassword);
-        this.password = newPassword;
-    }
+//    public void changePassword(String newPassword) {
+//        validatePassword(newPassword);
+//        this.password = newPassword;
+//    }
 
     public void changeFirstName(String newFirstName) {
         validateFirstName(newFirstName);
