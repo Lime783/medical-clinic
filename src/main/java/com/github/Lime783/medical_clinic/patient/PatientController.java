@@ -84,18 +84,4 @@ public class PatientController {
                              @Valid @RequestBody CommandUpdatePatient command) {
         return patientService.update(phoneNumber, command);
     }
-
-//    @Operation(summary = "Change patient's password")
-//    @ApiResponses({
-//            @ApiResponse(responseCode = "200", description = "Password changed"),
-//            @ApiResponse(responseCode = "400", description = "Invalid fields or body is not JSON",
-//                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-//            @ApiResponse(responseCode = "404", description = "No patient with this email",
-//                    content = @Content(schema = @Schema(implementation = ProblemDetail.class))),
-//            })
-//    @PatchMapping("/{email}/new-password")
-//    public PatientDto changePassword(@PathVariable String email,
-//                                     @Valid @RequestBody CommandChangePassword command) {
-//        return patientService.changePassword(email, command);
-//    }
 }

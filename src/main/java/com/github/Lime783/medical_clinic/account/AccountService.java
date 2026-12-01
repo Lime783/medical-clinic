@@ -58,25 +58,4 @@ public class AccountService {
         account.changePassword(command.newPassword());
         return accountMapper.toDto(accountRepository.save(account));
     }
-
-
-//    public BookDetailsDto findByBookId(Long bookId) {
-//        return bookDetailsRepository.findByBookId(bookId)
-//                .map(bookDetailsMapper::toDto)
-//                .orElseThrow(() -> new BookstoreException(BookstoreError.DETAILS_NOT_FOUND,
-//                        "book with id " + bookId + " has no details"));
-//    }
-
-//    // PUT zakłada szczegóły, gdy książka ich nie ma, i zastępuje istniejące; save jawnie,
-//    // bo bez transakcji zmiana pól nie trafiłaby do bazy
-//    public BookDetailsDto save(Long bookId, BookDetailsCommand command) {
-//        Book book = bookRepository.findById(bookId).orElseThrow(() -> new BookstoreException(
-//                BookstoreError.BOOK_NOT_FOUND, "book with id " + bookId + " not found"));
-//        BookDetails details = bookDetailsRepository.findByBookId(bookId)
-//                .orElseGet(() -> new BookDetails(book));
-//        details.setDescription(command.description());
-//        details.setTableOfContents(command.tableOfContents());
-//        details.setPageCount(command.pageCount());
-//        return bookDetailsMapper.toDto(bookDetailsRepository.save(details));
-//    }
 }

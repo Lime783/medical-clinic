@@ -41,21 +41,4 @@ public class AccountController {
                                      @Valid @RequestBody CommandChangePassword command) {
         return accountService.changePassword(id, command);
     }
-
-
-//
-//    // PUT, bo request niesie całe szczegóły: pierwszy zakłada, każdy następny zastępuje
-//    @Operation(summary = "Create or replace the details of one book")
-//    @ApiResponse(responseCode = "200", description = "Details saved")
-//    @ApiResponse(responseCode = "400", description = "Invalid fields or body is not JSON",
-//            content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
-//    @ApiResponse(responseCode = "404", description = "No book with this id",
-//            content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
-//    @PutMapping
-//    public BookDetailsDto save(@PathVariable Long id,
-//                               @Valid @RequestBody BookDetailsCommand command) {
-//        return bookDetailsService.save(id, command);
-//    }
-//    }
-
 }

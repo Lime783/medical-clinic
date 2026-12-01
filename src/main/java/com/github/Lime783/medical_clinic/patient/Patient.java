@@ -20,12 +20,6 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-//    @Column(nullable = false, unique = true)
-//    private String email;
-//
-//    @Column(nullable = false)
-//    private String password;
-
     @Column(nullable = false, unique = true)
     private String idCardNo;
 
@@ -44,8 +38,6 @@ public class Patient {
     @Builder
     public Patient(String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
         validateData(idCardNo, firstName, lastName, phoneNumber, birthday);
-//        this.email = email;
-//        this.password = password;
         this.idCardNo = idCardNo;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -54,25 +46,11 @@ public class Patient {
     }
 
     private void validateData(String idCardNo, String firstName, String lastName, String phoneNumber, LocalDate birthday) {
-//        validateEmail(email);
-//        validatePassword(password);
         validateIdCardNo(idCardNo);
         validateFirstName(firstName);
         validateLastName(lastName);
         validatePhoneNumber(phoneNumber);
         validateBirthday(birthday);
-    }
-
-    private void validateEmail(String newEmail) {
-        if (newEmail.length() < 3) {
-            throw new ClinicException(ClinicError.INVALID_EMAIL, "Email length should be at least 3 characters");
-        }
-    }
-
-    private void validatePassword(String newPassword) {
-        if (newPassword.length() < 3) {
-            throw new ClinicException(ClinicError.INVALID_PASSWORD, "Password length should be at least 3 characters");
-        }
     }
 
     private void validateIdCardNo(String newIdCardNo) {
@@ -104,16 +82,6 @@ public class Patient {
             throw new ClinicException(ClinicError.INVALID_BIRTHDAY, "Birthday should not be after now: " + newBirthday);
         }
     }
-
-//    public void changeEmail(String newEmail) {
-//        validateEmail(newEmail);
-//        this.email = newEmail;
-//    }
-
-//    public void changePassword(String newPassword) {
-//        validatePassword(newPassword);
-//        this.password = newPassword;
-//    }
 
     public void changeFirstName(String newFirstName) {
         validateFirstName(newFirstName);

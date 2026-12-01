@@ -1,5 +1,6 @@
 package com.github.Lime783.medical_clinic.account;
 
+import com.github.Lime783.medical_clinic.doctor.Doctor;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
 import com.github.Lime783.medical_clinic.patient.Patient;
@@ -21,6 +22,10 @@ public class Account {
     @OneToOne
     @MapsId
     private Patient patient;
+
+    @OneToOne
+    @MapsId
+    private Doctor doctor;
 
     @Column(nullable = false, unique = true)
     private String email;
