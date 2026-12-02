@@ -41,8 +41,8 @@ public class PatientService {
         return patientMapper.toDto(patientRepository.findAll());
     }
 
-    public PatientDto update(String email, CommandUpdatePatient command) {
-        Patient existing = getPatientModel(email);
+    public PatientDto update(String phoneNumber, CommandUpdatePatient command) {
+        Patient existing = getPatientModel(phoneNumber);
         existing.changeFirstName(command.firstName());
         existing.changeLastName(command.lastName());
         existing.changePhoneNumber(command.phoneNumber());

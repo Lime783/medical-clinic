@@ -1,32 +1,30 @@
-package com.github.Lime783.medical_clinic.account;
+package com.github.Lime783.medical_clinic.account.patient_account;
 
 import com.github.Lime783.medical_clinic.account.command.CommandAddAccount;
 import com.github.Lime783.medical_clinic.account.command.CommandChangeEmail;
 import com.github.Lime783.medical_clinic.account.command.CommandChangePassword;
 import com.github.Lime783.medical_clinic.account.dto.AccountDto;
-import com.github.Lime783.medical_clinic.account.mapper.AccountMapper;
+import com.github.Lime783.medical_clinic.account.patient_account.mapper.PatientAccountMapper;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
 import com.github.Lime783.medical_clinic.patient.Patient;
 import com.github.Lime783.medical_clinic.patient.PatientRepository;
-import com.github.Lime783.medical_clinic.patient.dto.PatientDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class AccountService {
+public class PatientAccountService {
 
     private final PatientRepository patientRepository;
-    private final AccountRepository accountRepository;
-    private final AccountMapper accountMapper;
+    private final PatientAccountRepository patientAccountRepository;
+    private final PatientAccountMapper patientAccountMapper;
 
-    public AccountDto findById(UUID patientId) {
-        return accountRepository.findByPatientId(patientId)
-                .map(accountMapper::toDto)
+    public AccountDto findPatientById(UUID patientId) {
+        return patientAccountRepository.findById(patientId)
+                .map(patientAccountMapper::toDto)
                 .orElseThrow(() -> new ClinicException(ClinicError.ACCOUNT_NOT_FOUND,
                         "Account with id " + patientId + " not found"));
     }
@@ -34,28 +32,28 @@ public class AccountService {
     public AccountDto save(UUID patientId, CommandAddAccount command) {
         Patient patient = patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
-        Account account = accountRepository.findByPatientId(patientId).orElseGet(() -> new Account(patient));
-        account.changeEmail(command.email());
-        account.changePassword(command.password());
-        account.setRole(command.role());
-        return accountMapper.toDto(accountRepository.save(account));
+        PatientAccount patientAccount = patientAccountRepository.findById(patientId).orElseGet(() -> new PatientAccount(patient));
+        patientAccount.changeEmail(command.email());
+        patientAccount.changePassword(command.password());
+        patientAccount.setRole(command.role());
+        return patientAccountMapper.toDto(patientAccountRepository.save(patientAccount));
     }
 
     public AccountDto changeEmail(UUID patientId, CommandChangeEmail command) {
         patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
-        Account account = accountRepository.findByPatientId(patientId).orElseThrow(() -> new ClinicException(
+        PatientAccount patientAccount = patientAccountRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.ACCOUNT_NOT_FOUND, "Patient with id " + patientId + " does not have an account"));
-        account.changeEmail(command.newEmail());
-        return accountMapper.toDto(accountRepository.save(account));
+        patientAccount.changeEmail(command.newEmail());
+        return patientAccountMapper.toDto(patientAccountRepository.save(patientAccount));
     }
 
     public AccountDto changePassword(UUID patientId, CommandChangePassword command) {
         patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
-        Account account = accountRepository.findByPatientId(patientId).orElseThrow(() -> new ClinicException(
+        PatientAccount patientAccount = patientAccountRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.ACCOUNT_NOT_FOUND, "Patient with id " + patientId + " does not have an account"));
-        account.changePassword(command.newPassword());
-        return accountMapper.toDto(accountRepository.save(account));
+        patientAccount.changePassword(command.newPassword());
+        return patientAccountMapper.toDto(patientAccountRepository.save(patientAccount));
     }
 }

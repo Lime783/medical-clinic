@@ -1,9 +1,9 @@
-package com.github.Lime783.medical_clinic.account;
+package com.github.Lime783.medical_clinic.account.doctor_account;
 
+import com.github.Lime783.medical_clinic.account.Role;
 import com.github.Lime783.medical_clinic.doctor.Doctor;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
-import com.github.Lime783.medical_clinic.patient.Patient;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,17 +13,13 @@ import java.util.UUID;
 @ToString(exclude = {"email", "password"})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 @Entity
-@Table(name = "accounts")
-public class Account {
+@Table(name = "doctor_accounts")
+public class DoctorAccount {
 
     @Id
     private UUID id;
 
-    @OneToOne
-    @MapsId
-    private Patient patient;
-
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE)
     @MapsId
     private Doctor doctor;
 
@@ -38,8 +34,8 @@ public class Account {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    public Account(Patient patient){
-        this.patient = patient;
+    public DoctorAccount(Doctor doctor){
+        this.doctor = doctor;
     }
 
     private void validateData(String email, String password){

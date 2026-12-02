@@ -3,6 +3,7 @@ package com.github.Lime783.medical_clinic.hospital;
 import com.github.Lime783.medical_clinic.doctor.Doctor;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.validator.constraints.Length;
@@ -42,4 +43,13 @@ public class Hospital {
     joinColumns = @JoinColumn(name = "hospital_id"),
     inverseJoinColumns = @JoinColumn(name = "doctor_id"))
     private Set<Doctor> doctors = new HashSet<>();
+
+    @Builder
+    public Hospital(String name, String city, String zipCode, String street, String buildingNumber) {
+        this.name = name;
+        this.city = city;
+        this.zipCode = zipCode;
+        this.street = street;
+        this.buildingNumber = buildingNumber;
+    }
 }

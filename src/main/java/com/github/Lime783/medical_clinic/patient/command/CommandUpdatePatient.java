@@ -5,13 +5,6 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
 public record CommandUpdatePatient(
-//        @NotBlank(message = "email cannot be blank or null")
-//        @Email(message = "email must resemble an actual email")
-//        String email,
-//
-//        @NotBlank(message = "Password cannot be blank or null")
-//        @Size(min = 6, message = "Password must contain at least 6 characters")
-//        String password,
 
         @NotBlank(message = "ID card number cannot be blank or null")
         @Size(min = 9, max = 9, message = "ID card number must contain 9 digits")

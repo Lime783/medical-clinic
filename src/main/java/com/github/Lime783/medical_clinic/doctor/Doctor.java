@@ -1,9 +1,9 @@
 package com.github.Lime783.medical_clinic.doctor;
 
 import com.github.Lime783.medical_clinic.hospital.Hospital;
-import com.github.Lime783.medical_clinic.patient.Patient;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -32,4 +32,11 @@ public class Doctor {
 
     @ManyToMany(mappedBy = "doctors")
     private Set<Hospital> hospitals = new HashSet<>();
+
+    @Builder
+    public Doctor(String name, String surname, String specialization) {
+        this.name = name;
+        this.surname = surname;
+        this.specialization = specialization;
+    }
 }

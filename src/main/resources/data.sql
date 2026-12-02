@@ -12,7 +12,7 @@ INSERT INTO hospitals (id, name, city, zip_code, street, building_number)
 VALUES (gen_random_uuid(), 'Underground', 'Poznan', '12-345', 'Poznanska', NULL)
     ON CONFLICT DO NOTHING;
 
-INSERT INTO hospital_doctor (hospital_id, doctor_id)
-VALUES ('f6c0b9ed-9ab3-4d83-958b-69c37b6aa0de', '378f800a-64b5-4c6a-ac79-bae0c722383f'),
-        ('f6c0b9ed-9ab3-4d83-958b-69c37b6aa0de', '450863cc-5547-4097-80be-fa8773305e6b')
-    ON CONFLICT DO NOTHING;
+-- INSERT INTO hospital_doctor (hospital_id, doctor_id)
+-- VALUES ('f242e18d-5f78-4fbb-8c50-11ef4f057ead', '0f0f0ad9-7b71-473d-b426-f8e83d09727d'),
+--         ('f242e18d-5f78-4fbb-8c50-11ef4f057ead', '19496bf7-b953-47e7-9a91-40ee2274b212')
+--     ON CONFLICT DO NOTHING;

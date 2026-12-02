@@ -1,6 +1,5 @@
 package com.github.Lime783.medical_clinic.patient;
 
-import com.github.Lime783.medical_clinic.account.Account;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
 import jakarta.persistence.*;
