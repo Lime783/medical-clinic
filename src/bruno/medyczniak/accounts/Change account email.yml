@@ -1,0 +1,28 @@
+info:
+  name: Change account email
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-email"
+  body:
+    type: json
+    data: |-
+      {
+        "new-email": "zmiana.mailaNUMER2@example.com"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
