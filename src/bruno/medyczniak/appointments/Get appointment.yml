@@ -1,17 +1,11 @@
 info:
-  name: Change account password
+  name: Get appointment
   type: http
-  seq: 6
+  seq: 3
 
 http:
-  method: PATCH
-  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-password"
-  body:
-    type: json
-    data: |-
-      {
-        "new-password": "MOCNE_HASLO"
-      }
+  method: GET
+  url: "{{baseUrl}}/appointments/{{appointmentId}}"
   auth: inherit
 
 runtime:

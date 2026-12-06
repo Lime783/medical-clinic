@@ -32,7 +32,7 @@ public class DoctorAccountController {
 
     @PatchMapping("/new-email")
     public AccountDto changeEmail(@PathVariable UUID id,
-                                     @Valid @RequestBody CommandChangeEmail command) {
+                                  @Valid @RequestBody CommandChangeEmail command) {
         return doctorAccountService.changeEmail(id, command);
     }
 

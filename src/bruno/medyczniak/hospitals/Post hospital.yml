@@ -1,16 +1,20 @@
 info:
-  name: Changen't account password
+  name: Post hospital
   type: http
-  seq: 7
+  seq: 1
 
 http:
-  method: PATCH
-  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-password"
+  method: POST
+  url: "{{baseUrl}}/hospitals"
   body:
     type: json
     data: |-
       {
-        "new-password": "DDX"
+        "name": "Overground",
+        "city": "Warsaw",
+        "zipCode": "00-001",
+        "street": "Rychowa",
+        "buildingNumber": "10"
       }
   auth: inherit
 
@@ -18,7 +22,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "400"
+      value: "201"
 
 settings:
   encodeUrl: true

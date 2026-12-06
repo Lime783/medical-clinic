@@ -40,8 +40,8 @@ public class Hospital {
 
     @ManyToMany
     @JoinTable(name = "hospital_doctor",
-    joinColumns = @JoinColumn(name = "hospital_id"),
-    inverseJoinColumns = @JoinColumn(name = "doctor_id"))
+            joinColumns = @JoinColumn(name = "hospital_id"),
+            inverseJoinColumns = @JoinColumn(name = "doctor_id"))
     private Set<Doctor> doctors = new HashSet<>();
 
     @Builder

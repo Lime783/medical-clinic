@@ -1,11 +1,12 @@
 package com.github.Lime783.medical_clinic.patient;
 
+import com.github.Lime783.medical_clinic.appointment.AppointmentRepository;
 import com.github.Lime783.medical_clinic.exceptions.ClinicError;
 import com.github.Lime783.medical_clinic.exceptions.ClinicException;
-import com.github.Lime783.medical_clinic.patient.mapper.PatientMapper;
 import com.github.Lime783.medical_clinic.patient.command.CommandAddPatient;
 import com.github.Lime783.medical_clinic.patient.command.CommandUpdatePatient;
 import com.github.Lime783.medical_clinic.patient.dto.PatientDto;
+import com.github.Lime783.medical_clinic.patient.mapper.PatientMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,8 @@ public class PatientService {
     private final PatientRepository patientRepository;
     private final PatientMapper patientMapper;
 
+    private final AppointmentRepository appointmentRepository;
+
     public PatientDto add(CommandAddPatient command) {
         Patient patientToAdd = patientMapper.toEntity(command);
         if (patientRepository.findByPhoneNumber(command.phoneNumber()).isPresent()) {
@@ -27,6 +30,10 @@ public class PatientService {
     }
 
     public void deleteByPhoneNumber(String phoneNumber) {
+        if (appointmentRepository.existsByPatientId(getPatientModel(phoneNumber).getId())) {
+            throw new ClinicException(ClinicError.PATIENT_HAS_APPOINTMENTS,
+                    "Patient with id: " + getPatientModel(phoneNumber).getId() + " has pending appointments");
+        }
         patientRepository.deleteByPhoneNumber(phoneNumber);
     }
 

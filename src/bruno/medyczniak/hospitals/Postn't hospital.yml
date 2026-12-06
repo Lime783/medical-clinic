@@ -1,16 +1,20 @@
 info:
-  name: Changen't account email
+  name: Postn't hospital
   type: http
-  seq: 5
+  seq: 2
 
 http:
-  method: PATCH
-  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-email"
+  method: POST
+  url: "{{baseUrl}}/hospitals"
   body:
     type: json
     data: |-
       {
-        "new-email": "XDDDDDD"
+        "name": "",
+        "city": "",
+        "zipCode": "",
+        "street": "",
+        "buildingNumber": ""
       }
   auth: inherit
 

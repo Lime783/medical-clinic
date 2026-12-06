@@ -34,11 +34,11 @@ public class PatientAccount {
     @Enumerated(EnumType.STRING)
     private Role role;
 
-    public PatientAccount(Patient patient){
+    public PatientAccount(Patient patient) {
         this.patient = patient;
     }
 
-    private void validateData(String email, String password){
+    private void validateData(String email, String password) {
         validateEmail(email);
         validatePassword(password);
     }

@@ -1,0 +1,29 @@
+info:
+  name: Changen't account info
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/accounts/doctor/{{doctorId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "to-nie-mail",
+        "password": "slabe"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "400"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

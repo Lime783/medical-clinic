@@ -28,7 +28,7 @@ public class HospitalDoctorService {
                 .toList();
     }
 
-    private Hospital searchForHospital(UUID hospitalId){
+    private Hospital searchForHospital(UUID hospitalId) {
         return hospitalRepository.findById(hospitalId).orElseThrow(() -> new ClinicException(ClinicError.HOSPITAL_NOT_FOUND,
                 "Hospital with id " + hospitalId + "does not exist"));
     }

@@ -21,7 +21,7 @@ public class DoctorController {
     private DoctorService doctorService;
 
     @GetMapping
-    public List<DoctorDto> getAllDoctors(){
+    public List<DoctorDto> getAllDoctors() {
         return doctorService.findAll();
     }
 

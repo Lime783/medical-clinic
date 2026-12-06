@@ -5,11 +5,7 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/patients?res.status=400"
-  params:
-    - name: res.status
-      value: "400"
-      type: query
+  url: "{{baseUrl}}/patients"
   body:
     type: json
     data: |

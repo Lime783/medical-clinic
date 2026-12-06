@@ -1,18 +1,17 @@
 info:
-  name: Change account info
+  name: Changen't account info copy
   type: http
-  seq: 2
+  seq: 3
 
 http:
   method: PUT
-  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account"
+  url: "{{baseUrl}}/accounts/doctor/{{patientId}}"
   body:
     type: json
     data: |-
       {
-        "email": "zmiana.maila@example.com",
-        "password": "Tajne#2026",
-        "role": "USER"
+        "email": "to-nie-mail",
+        "password": "slabe"
       }
   auth: inherit
 
@@ -20,7 +19,7 @@ runtime:
   assertions:
     - expression: res.status
       operator: eq
-      value: "200"
+      value: "400"
 
 settings:
   encodeUrl: true

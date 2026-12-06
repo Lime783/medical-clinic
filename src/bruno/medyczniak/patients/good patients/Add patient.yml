@@ -10,8 +10,6 @@ http:
     type: json
     data: |-
       {
-      //   "email": "ryszard.pejowski@example.com",
-      //   "password": "KochamTede",
         "idCardNo": "RYS123456",
         "firstName": "Pejard",
         "lastName": "Ryszardowski",

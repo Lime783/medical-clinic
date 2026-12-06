@@ -1,7 +1,6 @@
 package com.github.Lime783.medical_clinic.patient;
 
 import com.github.Lime783.medical_clinic.patient.command.CommandAddPatient;
-//import com.github.Lime783.medical_clinic.patient.command.CommandChangePassword;
 import com.github.Lime783.medical_clinic.patient.command.CommandUpdatePatient;
 import com.github.Lime783.medical_clinic.patient.dto.PatientDto;
 import io.swagger.v3.oas.annotations.Operation;
@@ -11,7 +10,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -81,7 +79,7 @@ public class PatientController {
     })
     @PutMapping("/{phone-number}")
     public PatientDto updatePatient(@PathVariable("phone-number") String phoneNumber,
-                             @Valid @RequestBody CommandUpdatePatient command) {
+                                    @Valid @RequestBody CommandUpdatePatient command) {
         return patientService.update(phoneNumber, command);
     }
 }

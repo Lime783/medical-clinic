@@ -1,7 +1,7 @@
 package com.github.Lime783.medical_clinic.hospital;
 
-import com.github.Lime783.medical_clinic.hospital.dto.HospitalDto;
 import com.github.Lime783.medical_clinic.hospital.command.CommandAddHospital;
+import com.github.Lime783.medical_clinic.hospital.dto.HospitalDto;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
@@ -20,8 +20,13 @@ import java.util.UUID;
 public class HospitalController {
     private HospitalService hospitalService;
 
+    @GetMapping("/{id}")
+    public HospitalDto getHospital(@PathVariable UUID id) {
+        return hospitalService.findById(id);
+    }
+
     @GetMapping
-    public List<HospitalDto> getAllHospitals(){
+    public List<HospitalDto> getAllHospitals() {
         return hospitalService.findAll();
     }
 

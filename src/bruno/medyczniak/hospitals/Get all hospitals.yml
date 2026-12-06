@@ -1,17 +1,11 @@
 info:
-  name: Change account email
+  name: Get all hospitals
   type: http
-  seq: 4
+  seq: 3
 
 http:
-  method: PATCH
-  url: "{{baseUrl}}/patients/ef3752cd-52e1-4145-aa83-42bbfaad7082/account/new-email"
-  body:
-    type: json
-    data: |-
-      {
-        "new-email": "zmiana.mailaNUMER2@example.com"
-      }
+  method: GET
+  url: "{{baseUrl}}/hospitals"
   auth: inherit
 
 runtime:

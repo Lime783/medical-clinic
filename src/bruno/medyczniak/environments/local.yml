@@ -3,3 +3,9 @@ variables:
   - name: baseUrl
     value: http://localhost:8080
     description: ""
+  - name: doctorId
+    value: 0378911e-6a7b-44d0-87db-8b9868f99588
+    description: id of doctor
+  - name: patientId
+    value: 91f300b9-ea24-4e48-b1fb-ad89fb2f861f
+    description: id of patient
