@@ -70,3 +70,29 @@ W qualifiedByName z pytania 5 wstawić nazwę metody z adnotacji @Named, która 
 Wg Vlada lepiej jest zawsze stosować mapsId zamiast wymyślać osobne id dla klucza głównego właściciela relacji by
 indeksacja kolumn przebiegała dwukrotnie szybciej + klasycznym podejściem nie da się zrobić prawdziwego FetchType.LAZY
 bez użycia @LazyToOne(LazyToOneOption.NO_PROXY)
+
+# VLAD 1:M
+
+Wg Vlada najlepiej jest używać gdzie się da ManyToOne, a OneToMany dodawać jedynie gdzie to jest rzeczywiście wymagane.
+Zamiast przechowywać kolekcje w rodzicu to często lepiej jest napisać odpowiednie query które szybciej fetchuje potrzebne dane.
+Gdy już bardzo chcemy mieć też OneToMany to wszelkie zmiany stanów lepiej robić po stronie Many, jako że Hibernate wtedy
+nie generuje duplikatów w pytaniach do sql
+
+# VLAD M:N
+
+Wg Vlada trzeba zawsze pamiętać, by wszelkie operacje na encjach w relacjach M:N posiadały metody,
+które zmienią obie encje na raz, by uniknąć rozsynchronizowania w danych (Dodając tag do postu trzeba jednocześnie dodać post do tagu). 
+Używając listy, podczas usuwania tagu z konkretnego postu usuwa wszystkie tagi, a potem ponownie insertuje te, które miały zostać.
+Przy secie nie ma takiego problemu przez co powinien on być domyślnym wyborem.
+
+# VLAD M:1
+
+Wg Vlada zawsze pamiętać, by ustawić FetchType.LAZY, bo defaultowo jest eager a to prowadzi do 1+N problemu.
+Chcąc ustawić dziecku wartość klucza obcego, lepiej na rodzicu nie używać findById, tylko getReferenceById, to wtedy nie wykonuje się niepotrzebny SELECT, tylko od razu insert
+Fetchując dziecko i rodzica warto użyć join fetch, wtedy z dwóch selectów zrobi się jeden
+
+# VLAD M:N WITH EXTRA CHEESE
+
+Wg Vlada chcąc mieć dodatkowe informacje w tabeli pośredniczącej w relacji M:N najlepszym rozwiązaniem jest zrobić to poprzez dwie bidirectional relacje OneToMany.
+Wyjątkiem jest, jeśli nie potrzebujemy w ogóle mieć dostępu obu encji do siebie nawzajem, wtedy jeden bidirectional i jeden unidirectional gwarantuje jednego SELECTA przy usuwaniu.
+
