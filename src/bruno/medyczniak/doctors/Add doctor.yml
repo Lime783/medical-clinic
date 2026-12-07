@@ -1,0 +1,30 @@
+info:
+  name: Add doctor
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/doctors"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Anna",
+        "surname": "Panna",
+        "specialization": "Cardiology"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "201"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
