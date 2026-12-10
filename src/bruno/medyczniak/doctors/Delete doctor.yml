@@ -1,11 +1,11 @@
 info:
   name: Delete doctor
   type: http
-  seq: 4
+  seq: 5
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/doctors/{{doctorId}}"
+  url: "{{baseUrl}}/doctors/3c854c85-12c7-4d11-bb1d-d17186393d3a"
   auth: inherit
 
 runtime:
