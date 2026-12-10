@@ -9,6 +9,7 @@ import com.github.Lime783.medical_clinic.patient.dto.PatientDto;
 import com.github.Lime783.medical_clinic.patient.mapper.PatientMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -21,6 +22,7 @@ public class PatientService {
 
     private final AppointmentRepository appointmentRepository;
 
+    @Transactional
     public PatientDto add(CommandAddPatient command) {
         Patient patientToAdd = patientMapper.toEntity(command);
         if (patientRepository.findByPhoneNumber(command.phoneNumber()).isPresent()) {
@@ -29,6 +31,7 @@ public class PatientService {
         return patientMapper.toDto(patientRepository.save(patientToAdd));
     }
 
+    @Transactional
     public void deleteByPhoneNumber(String phoneNumber) {
         if (appointmentRepository.existsByPatientId(getPatientModel(phoneNumber).getId())) {
             throw new ClinicException(ClinicError.PATIENT_HAS_APPOINTMENTS,
@@ -37,6 +40,7 @@ public class PatientService {
         patientRepository.deleteByPhoneNumber(phoneNumber);
     }
 
+    @Transactional(readOnly = true)
     public PatientDto findByPhoneNumber(String phoneNumber) {
         return patientRepository.findByPhoneNumber(phoneNumber)
                 .map(patientMapper::toDto)
@@ -44,10 +48,12 @@ public class PatientService {
                         "Patient not found"));
     }
 
+    @Transactional(readOnly = true)
     public List<PatientDto> findAll() {
         return patientMapper.toDto(patientRepository.findAll());
     }
 
+    @Transactional
     public PatientDto update(String phoneNumber, CommandUpdatePatient command) {
         Patient existing = getPatientModel(phoneNumber);
         existing.changeFirstName(command.firstName());

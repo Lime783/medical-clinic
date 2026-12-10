@@ -1,6 +1,7 @@
 package com.github.Lime783.medical_clinic.doctor;
 
 import com.github.Lime783.medical_clinic.doctor.command.CommandAddDoctor;
+import com.github.Lime783.medical_clinic.doctor.command.CommandChangeFallbackDoctor;
 import com.github.Lime783.medical_clinic.doctor.dto.DoctorDto;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -30,6 +31,13 @@ public class DoctorController {
         DoctorDto saved = doctorService.add(command);
         return ResponseEntity.created(URI.create("/doctors/" + saved.id())).body(saved);
     }
+
+    @PutMapping("/{id}")
+    public DoctorDto changeFallbackDoctor(@PathVariable("id") UUID primaryDoctorId,
+                                          @Valid @RequestBody CommandChangeFallbackDoctor command) {
+        return doctorService.changeFallbackDoctor(primaryDoctorId, command);
+    }
+
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

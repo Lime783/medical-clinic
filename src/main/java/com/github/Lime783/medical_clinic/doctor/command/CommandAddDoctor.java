@@ -4,6 +4,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import org.hibernate.validator.constraints.Length;
 
+import java.util.UUID;
+
 public record CommandAddDoctor(
 
         @NotBlank(message = "name cannot be blank")
@@ -20,5 +22,7 @@ public record CommandAddDoctor(
                 flags = Pattern.Flag.CASE_INSENSITIVE,
                 message = "You cannot zbijać bąki at work"
         )
-        String specialization) {
+        String specialization,
+
+        UUID fallbackDoctorId) {
 }

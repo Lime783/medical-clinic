@@ -15,5 +15,5 @@ VALUES ('5dbaa99a-9960-47a9-9b97-25462bf7ec0d', '001e155b-0eae-49e9-9e82-ec58423
         ('5dbaa99a-9960-47a9-9b97-25462bf7ec0d', '3c854c85-12c7-4d11-bb1d-d17186393d3a')
     ON CONFLICT DO NOTHING;
 
-INSERT INTO appointments (id, doctor_id, patient_id, start_time, end_time)
-VALUES ('12345678-0eae-49e9-9e82-ec58423626df', '001e155b-0eae-49e9-9e82-ec58423626df', 'e774c912-a4e4-4c95-8ce2-7fcefd74bbd2', '2030-01-09T09:00:00', '2030-01-09 12:00:00')
+-- INSERT INTO appointments (id, doctor_id, patient_id, start_time, end_time)
+-- VALUES ('12345678-0eae-49e9-9e82-ec58423626df', '001e155b-0eae-49e9-9e82-ec58423626df', 'e774c912-a4e4-4c95-8ce2-7fcefd74bbd2', '2030-01-09T09:00:00', '2030-01-09 12:00:00')

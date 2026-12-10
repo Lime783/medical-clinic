@@ -33,7 +33,7 @@ public class AppointmentController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public AppointmentDto create(@Valid @RequestBody CommandAddAppointment command) {
-        return appointmentService.add(command);
+        return appointmentService.addTest(command); // TODO: ZMIENIC POOTEM
     }
 
     @DeleteMapping("/{id}")

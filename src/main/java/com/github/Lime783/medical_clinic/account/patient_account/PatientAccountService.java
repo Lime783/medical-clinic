@@ -11,6 +11,7 @@ import com.github.Lime783.medical_clinic.patient.Patient;
 import com.github.Lime783.medical_clinic.patient.PatientRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
@@ -22,6 +23,7 @@ public class PatientAccountService {
     private final PatientAccountRepository patientAccountRepository;
     private final PatientAccountMapper patientAccountMapper;
 
+    @Transactional(readOnly = true)
     public AccountDto findPatientById(UUID patientId) {
         return patientAccountRepository.findById(patientId)
                 .map(patientAccountMapper::toDto)
@@ -29,6 +31,7 @@ public class PatientAccountService {
                         "Account with id " + patientId + " not found"));
     }
 
+    @Transactional
     public AccountDto save(UUID patientId, CommandAddAccount command) {
         Patient patient = patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
@@ -39,6 +42,7 @@ public class PatientAccountService {
         return patientAccountMapper.toDto(patientAccountRepository.save(patientAccount));
     }
 
+    @Transactional
     public AccountDto changeEmail(UUID patientId, CommandChangeEmail command) {
         patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
@@ -48,6 +52,7 @@ public class PatientAccountService {
         return patientAccountMapper.toDto(patientAccountRepository.save(patientAccount));
     }
 
+    @Transactional
     public AccountDto changePassword(UUID patientId, CommandChangePassword command) {
         patientRepository.findById(patientId).orElseThrow(() -> new ClinicException(
                 ClinicError.PATIENT_NOT_FOUND, "Patient with id " + patientId + " not found"));
