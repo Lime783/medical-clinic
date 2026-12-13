@@ -5,7 +5,7 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/hospitals/{{hospitalId}}"
+  url: "{{baseUrl}}/hospitals/12345678-9960-47a9-9b97-25462bf7ec0d"
   auth: inherit
 
 runtime:

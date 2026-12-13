@@ -13,6 +13,7 @@ public enum ClinicError {
     NO_DATE_AVAILABLE(HttpStatus.CONFLICT),
 
     HOSPITAL_NOT_FOUND(HttpStatus.NOT_FOUND),
+    HOSPITAL_HAS_DOCTORS(HttpStatus.CONFLICT),
 
     ACCOUNT_NOT_FOUND(HttpStatus.NOT_FOUND),
 

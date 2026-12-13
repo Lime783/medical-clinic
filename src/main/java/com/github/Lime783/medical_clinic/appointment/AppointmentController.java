@@ -1,7 +1,6 @@
 package com.github.Lime783.medical_clinic.appointment;
 
 import com.github.Lime783.medical_clinic.appointment.command.CommandAddAppointment;
-import com.github.Lime783.medical_clinic.appointment.command.CommandDeleteAppointment;
 import com.github.Lime783.medical_clinic.appointment.dto.AppointmentDto;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -38,7 +37,7 @@ public class AppointmentController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable CommandDeleteAppointment command) {
-        appointmentService.deleteById(command.appointmentId());
+    public void delete(@PathVariable(name = "id") UUID appointmentId) {
+        appointmentService.deleteById(appointmentId);
     }
 }

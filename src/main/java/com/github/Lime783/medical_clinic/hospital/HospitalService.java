@@ -5,6 +5,7 @@ import com.github.Lime783.medical_clinic.exceptions.ClinicException;
 import com.github.Lime783.medical_clinic.hospital.command.CommandAddHospital;
 import com.github.Lime783.medical_clinic.hospital.dto.HospitalDto;
 import com.github.Lime783.medical_clinic.hospital.mapper.HospitalMapper;
+import com.github.Lime783.medical_clinic.hospital_doctor.HospitalDoctorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,6 +19,8 @@ public class HospitalService {
 
     private final HospitalRepository hospitalRepository;
     private final HospitalMapper hospitalMapper;
+
+    private final HospitalDoctorService hospitalDoctorService;
 
     @Transactional(readOnly = true)
     public HospitalDto findById(UUID id) {
@@ -39,6 +42,10 @@ public class HospitalService {
     }
 
     public void deleteById(UUID id) {
+        if (!(hospitalDoctorService.findDoctors(id).isEmpty())) {
+            throw new ClinicException(ClinicError.HOSPITAL_HAS_DOCTORS,
+                    "Hospital with id " + id + " has working doctors");
+        }
         hospitalRepository.deleteById(id);
     }
 }
