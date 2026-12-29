@@ -37,8 +37,8 @@ public class HospitalService {
 
     @Transactional
     public HospitalDto add(CommandAddHospital command) {
-        Hospital hospitaltoAdd = hospitalMapper.toEntity(command);
-        return hospitalMapper.toDto(hospitalRepository.save(hospitaltoAdd));
+        Hospital hospitalToAdd = hospitalMapper.toEntity(command);
+        return hospitalMapper.toDto(hospitalRepository.save(hospitalToAdd));
     }
 
     public void deleteById(UUID id) {

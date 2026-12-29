@@ -82,6 +82,11 @@ public class Patient {
         }
     }
 
+    public void changeIdCardNo(String idCardNo) {
+        validateIdCardNo(idCardNo);
+        this.idCardNo = idCardNo;
+    }
+
     public void changeFirstName(String newFirstName) {
         validateFirstName(newFirstName);
         this.firstName = newFirstName;

@@ -56,6 +56,7 @@ public class PatientService {
     @Transactional
     public PatientDto update(String phoneNumber, CommandUpdatePatient command) {
         Patient existing = getPatientModel(phoneNumber);
+        existing.changeIdCardNo(command.idCardNo());
         existing.changeFirstName(command.firstName());
         existing.changeLastName(command.lastName());
         existing.changePhoneNumber(command.phoneNumber());
