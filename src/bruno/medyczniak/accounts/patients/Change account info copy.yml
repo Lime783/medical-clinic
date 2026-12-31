@@ -1,0 +1,30 @@
+info:
+  name: Change account info copy
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/accounts/doctor/{{patientId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "zmiana.maila@example.com",
+        "password": "Tajne#2026",
+        "role": "USER"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,17 @@
+name: test
+variables:
+  - name: baseUrl
+    value: http://localhost:8080
+    description: ""
+  - name: patientId
+    value: e774c912-a4e4-4c95-8ce2-7fcefd74bbd2
+    description: id of patient
+  - name: doctorId
+    value: 001e155b-0eae-49e9-9e82-ec58423626df
+    description: id of doctor
+  - name: hospitalId
+    value: 5dbaa99a-9960-47a9-9b97-25462bf7ec0d
+    description: id of hospital
+  - name: appointmentId
+    value: 12345678-0eae-49e9-9e82-ec58423626df
+    description: id of appointment

@@ -1,0 +1,28 @@
+info:
+  name: Change fallback doctor
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/doctors/{{doctorId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "fallbackDoctorId": "3c854c85-12c7-4d11-bb1d-d17186393d3a"
+      }
+  auth: inherit
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
